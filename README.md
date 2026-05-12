@@ -1,4 +1,4 @@
-# RELATORIO_IFC
+# RELATÓRIO_IFC
 
 Dashboard web único em HTML/CSS/JavaScript puro para simular o plugin de quantitativos no SketchUp.
 
