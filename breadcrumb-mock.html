@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mock Breadcrumb - Relatorio PRO</title>
+  <style>
+    :root {
+      --bg: #eceff4;
+      --panel: #f7f9fc;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #1d4ed8;
+      --brand-2: #22c55e;
+      --line: #d8dee9;
+      --card: linear-gradient(120deg, #0f172a 0%, #142844 62%, #1b3356 100%);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 0% 0%, #f8fafc 0%, var(--bg) 40%, #e5eaf2 100%);
+      color: var(--ink);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+    .frame {
+      width: 1200px;
+      margin: 20px auto;
+      border: 1px solid #c7d0de;
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+    }
+    .topbar {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+    .brand { font-weight: 800; letter-spacing: .4px; }
+    .brand small { font-weight: 600; color: var(--muted); }
+    .wrap { display: grid; grid-template-columns: 220px 1fr; min-height: 620px; }
+    .menu {
+      background: linear-gradient(180deg, #13253f 0%, #0f1f36 100%);
+      color: #d6deeb;
+      padding: 16px;
+      border-right: 1px solid #203450;
+    }
+    .menu h3 { margin: 0 0 12px; color: #f8fafc; font-size: 18px; }
+    .tag {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .tag.active { background: #3b82f6; color: white; }
+    .content { padding: 16px 18px 20px; background: #eef2f8; }
+    .headline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .title { margin: 0; font-size: 30px; font-weight: 800; }
+    .toolbar { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      border: 1px solid #c9d4e6;
+      background: #fff;
+      color: #334155;
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 6px 10px;
+      font-weight: 700;
+    }
+    .crumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      margin: 6px 0 14px;
+    }
+    .crumb .node {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: #334155;
+      font-weight: 700;
+    }
+    .crumb .node.global { border-color: #93c5fd; color: #1e3a8a; }
+    .crumb .node.tag { border-color: #86efac; color: #166534; background: #f0fdf4; }
+    .crumb .node.element { border-color: #fda4af; color: #9f1239; background: #fff1f2; }
+    .crumb .sep { color: #94a3b8; font-weight: 700; }
+    .actions { margin-left: auto; display: flex; gap: 8px; }
+    .btn {
+      border: 1px solid #c9d4e6;
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 12px;
+      color: #334155;
+    }
+    .btn.primary { background: #16a34a; color: white; border-color: #0f8a3b; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .card {
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #eaf1ff;
+      background: var(--card);
+      border: 1px solid #22395e;
+      min-height: 95px;
+    }
+    .card h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: #b9cae6; }
+    .card p { margin: 0; font-size: 34px; font-weight: 800; line-height: 1; }
+    .card small { color: #b9cae6; font-size: 12px; }
+    .note {
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      color: #334155;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="topbar">
+      <div class="brand">5D + AUTO INFO <small>Relatorio Engenharia PRO</small></div>
+      <button class="btn primary">Exportar para Excel</button>
+    </div>
+
+    <div class="wrap">
+      <aside class="menu">
+        <h3>Classificacao</h3>
+        <div class="tag">ARRANQUE PILARES</div>
+        <div class="tag">LAJE</div>
+        <div class="tag active">LAJE MARQUISE</div>
+        <div class="tag">VIGAS CENTRAL</div>
+      </aside>
+
+      <main class="content">
+        <div class="headline">
+          <h2 class="title">Dashboard Contextual</h2>
+          <div class="toolbar">
+            <span class="pill">MODO: ELEMENTO</span>
+            <button class="btn">Voltar TAG</button>
+            <button class="btn">Voltar GLOBAL</button>
+          </div>
+        </div>
+
+        <div class="crumb">
+          <span class="node global">GLOBAL</span>
+          <span class="sep">&gt;</span>
+          <span class="node tag">LAJE MARQUISE</span>
+          <span class="sep">&gt;</span>
+          <span class="node element">IfcSlab Laje M4</span>
+          <div class="actions">
+            <button class="btn">Focar no modelo</button>
+            <button class="btn primary">Exportar Elemento</button>
+          </div>
+        </div>
+
+        <section class="kpis">
+          <article class="card"><h4>Comprimento</h4><p>12.40 m</p><small>Elemento selecionado</small></article>
+          <article class="card"><h4>Area</h4><p>17.85 m²</p><small>Sem agregacao global</small></article>
+          <article class="card"><h4>Volume</h4><p>1.64 m³</p><small>Contexto da instancia</small></article>
+          <article class="card"><h4>Custo / Peso</h4><p>R$ 0.00</p><small>2050 kg</small></article>
+        </section>
+
+        <div class="note">
+          Esta visualizacao elimina mistura de contexto: no modo ELEMENTO, os KPIs sao somente da instancia.
+          Top TAG e agregados globais ficam ocultos.
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
